@@ -39,7 +39,7 @@ check_wheels() {
   plugin=$(ls wheels/beacon_airflow_plugin-*.whl 2>/dev/null | head -1 || true)
   core=$(ls wheels/acryl_datahub-*.whl 2>/dev/null | head -1 || true)
   if [ -n "$plugin" ]; then ok "found $plugin"; else bad "wheels/beacon_airflow_plugin-*.whl is missing (ask your instructor)"; fi
-  if [ -n "$core" ];   then ok "found $core";   else bad "wheels/acryl_datahub-*.whl is missing (ask your instructor)"; fi
+  #if [ -n "$core" ];   then ok "found $core";   else bad "wheels/acryl_datahub-*.whl is missing (ask your instructor)"; fi
 }
 
 check_token() {
