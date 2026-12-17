@@ -8,7 +8,7 @@ from airflow.sdk import DAG
 from datahub_airflow_plugin.entities import Dataset
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "data" / "input" / "reports1.csv"
+SOURCE = ROOT / "data" / "input" / "reports.csv"
 TARGET = ROOT / "data" / "output" / "orders_clean.csv"
 
 CLEAN_SQL = """
@@ -43,6 +43,6 @@ with DAG(dag_id="csv_copy", start_date=datetime(2026, 1, 1), schedule=None, catc
         task_id="copy_orders",
         conn_id="sqlite_default",
         sql=CLEAN_SQL,
-        inlets=[Dataset("git", "data/input/reports1.csv")],
+        inlets=[Dataset("git", "data/input/reports.csv")],
         outlets=[Dataset("airflow", "data/output/orders_clean.csv")],
     )
